@@ -1,0 +1,13 @@
+{
+  // 只检查仓库自有代码。outputs/、data/、logs/ 是本地产物与运行态。
+  "include": ["src/plum", "scripts", "tests"],
+  "exclude": ["outputs", "data", "logs", "**/__pycache__"],
+  "pythonVersion": "3.12",
+  "reportMissingTypeStubs": "warning",
+  // analysis/_printer.py 与分析器互相引用，但都是 TYPE_CHECKING 或函数内延迟导入：
+  // 运行时不成立（_printer 只在注解里要类型，分析器只在 print_report 里要打印器），
+  // 所以按 warning 报。真修要把 PerformanceReport 等搬到独立模块，属于结构调整，另起。
+  "reportImportCycles": "warning",
+  // tests/test_public_boundary.py 的禁词清单用相邻字面量拼接，解析期常量折叠，运行时就是原词。
+  "reportImplicitStringConcatenation": "none"
+}
