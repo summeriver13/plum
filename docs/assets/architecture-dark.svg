@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 484" width="960" height="484" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Plum 分层架构</title>
+<desc id="d">strategy/signals → engine → rule/factors/data/config 的单向依赖分层图</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#8B949E"/></marker></defs>
+<rect x="0" y="0" width="960" height="484" rx="0" fill="#0D1117" stroke="none" stroke-width="1"/>
+<text x="32" y="46" font-size="22" fill="#E6EDF3" font-weight="650" letter-spacing="0.2">Plum Layered Architecture</text>
+<text x="32" y="69" font-size="12.5" fill="#8B949E">单向依赖 · tests/test_layering.py 守卫</text>
+<line x1="858" y1="61" x2="876" y2="61" stroke="#8B949E" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="928" y="65" font-size="11" fill="#8B949E" text-anchor="end">依赖方向</text>
+<line x1="32" y1="80" x2="928" y2="80" stroke="#30363D" stroke-width="1"/>
+<rect x="32" y="88" width="896" height="60" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<circle cx="55" cy="108" r="3" fill="#2DD4BF"/>
+<text x="66" y="112" font-size="13.5" fill="#E6EDF3" font-weight="600">策略与信号层</text>
+<text x="66" y="131" font-size="10.5" fill="#8B949E">Strategy &amp; Signals · 策略协议与示例策略，不读行情存储</text>
+<rect x="610" y="103" width="150" height="30" rx="8" fill="#21262D" stroke="#3D444D" stroke-width="1"/>
+<text x="685.0" y="122" font-size="11.5" fill="#C9D1D9" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">plum.strategy</text>
+<rect x="772" y="103" width="140" height="30" rx="8" fill="#21262D" stroke="#3D444D" stroke-width="1"/>
+<text x="842.0" y="122" font-size="11.5" fill="#C9D1D9" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">plum.signals</text>
+<line x1="480" y1="149" x2="480" y2="163" stroke="#8B949E" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="32" y="168" width="896" height="140" rx="16" fill="#161B22" stroke="#7C3AED" stroke-width="1.2" stroke-opacity="0.75"/>
+<circle cx="55" cy="193" r="3.5" fill="#A78BFA"/>
+<text x="66" y="198" font-size="13.5" fill="#A78BFA" font-weight="600">核心引擎 Engine Core</text>
+<text x="912" y="198" font-size="10.5" fill="#8B949E" text-anchor="end">只 import rule · data · config</text>
+<rect x="52" y="210" width="278" height="86" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+<text x="68" y="234" font-size="12" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">engine.backtest</text>
+<text x="68" y="256" font-size="11" fill="#8B949E">事件驱动 · Engine.run</text>
+<text x="68" y="273" font-size="11" fill="#8B949E">BacktestRunner 流水线</text>
+<text x="68" y="290" font-size="11" fill="#8B949E">Decimal 账本 · 退市清算</text>
+<rect x="343" y="210" width="278" height="86" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+<text x="359" y="234" font-size="12" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">engine.backtest.analysis</text>
+<text x="359" y="256" font-size="11" fill="#8B949E">run_weights · rank_model</text>
+<text x="359" y="273" font-size="11" fill="#8B949E">diagnostics 安慰剂 · do</text>
+<text x="359" y="290" font-size="11" fill="#8B949E">screening · costs · capacity</text>
+<rect x="634" y="210" width="278" height="86" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+<text x="650" y="234" font-size="12" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">engine.paper · engine.live</text>
+<text x="650" y="256" font-size="11" fill="#8B949E">纸面：时钟 · 行情 · 券商</text>
+<text x="650" y="273" font-size="11" fill="#8B949E">实盘：网关 · 风控 · 对账</text>
+<text x="650" y="290" font-size="11" fill="#8B949E">共用账户与规则层</text>
+<line x1="480" y1="309" x2="480" y2="323" stroke="#8B949E" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="32" y="328" width="896" height="112" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<circle cx="55" cy="348" r="3" fill="#8B949E"/>
+<text x="66" y="352" font-size="12.5" fill="#E6EDF3" font-weight="600">底层支撑 Foundations</text>
+<text x="912" y="352" font-size="10.5" fill="#8B949E" text-anchor="end">data → config · factors → config</text>
+<rect x="52" y="364" width="206" height="62" rx="10" fill="#21262D" stroke="#3D444D" stroke-width="1"/>
+<text x="66" y="386" font-size="10.5" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">plum.rule</text>
+<text x="66" y="403" font-size="9.5" fill="#8B949E">涨跌停 10/20/30% · ST</text>
+<text x="66" y="419" font-size="9.5" fill="#8B949E">T+1 · 除权除息</text>
+<rect x="270" y="364" width="206" height="62" rx="10" fill="#21262D" stroke="#3D444D" stroke-width="1"/>
+<text x="284" y="386" font-size="10.5" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">plum.factors</text>
+<text x="284" y="403" font-size="9.5" fill="#8B949E">因子接口 · 算子 · 中性化</text>
+<text x="284" y="419" font-size="9.5" fill="#8B949E">预计算缓存</text>
+<rect x="488" y="364" width="206" height="62" rx="10" fill="#21262D" stroke="#3D444D" stroke-width="1"/>
+<text x="502" y="386" font-size="10.5" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">plum.data</text>
+<text x="502" y="403" font-size="9.5" fill="#8B949E">Decimal 行情结构 · 退市注册表</text>
+<text x="502" y="419" font-size="9.5" fill="#8B949E">QDATA_ROOT 湖接口</text>
+<rect x="706" y="364" width="206" height="62" rx="10" fill="#21262D" stroke="#3D444D" stroke-width="1"/>
+<text x="720" y="386" font-size="10.5" fill="#C9D1D9" font-weight="500" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">plum.config</text>
+<text x="720" y="403" font-size="9.5" fill="#8B949E">配置 · 环境变量覆盖</text>
+<text x="720" y="419" font-size="9.5" fill="#8B949E">project_root 定位</text>
+<line x1="32" y1="450" x2="928" y2="450" stroke="#30363D" stroke-width="1"/>
+<text x="480" y="469" font-size="11.5" fill="#8B949E" text-anchor="middle">单向依赖 strategy/signals → engine → rule · data · config · 分层白名单见 tests/test_layering.py</text>
+</svg>
