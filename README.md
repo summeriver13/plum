@@ -238,6 +238,21 @@ plum/
 
 部分文档是早期设计草案，与现行实现有出入时以代码和测试为准。
 
+## 参考项目与相关项目
+
+同类引擎、数据源与调研对象。这张表只记「为什么看它」，不复制它们的结论；
+详细调研记录在私有仓 `plum-alpha/docs`。
+
+| 项目 | 关系 | 说明 |
+| --- | --- | --- |
+| [Microsoft Qlib](https://github.com/microsoft/qlib) | 同类引擎 · 对照 | 因子库与滚动回测的参照。不借它的数据格式：本仓按 A 股制度自己建模 |
+| [VeighNa](https://github.com/vnpy/vnpy) | 同类引擎 · 对照 | 国内期货/股票执行端生态最完整的一套；AI-QTRD 在它之上叠 LLM 生成策略 |
+| [Morgan Stanley AlphaLab](https://github.com/morganstanley/MSML/tree/main/projects/alpha-lab) | 研究流程 · 参考 | 自动研究的三阶段划分与「评测环境优先于 Agent 编排」的结论。本仓只借环境形状：提交契约 + 口径巡检 + 私有留出 |
+| [RD-Agent](https://github.com/microsoft/RD-Agent) | 因子挖掘 · 参考 | Qlib 生态的自动因子与模型流水线，看的是它怎么把实验记成可比较的记录 |
+| [TradingAgents](https://github.com/TauricResearch/TradingAgents) | 多 Agent · 仅调研 | 分析师/交易员/风控角色分离。多角色编排对单人研究不划算，未落地 |
+| [BaoStock](http://baostock.com/) | 数据源 | `plum.data.connectors` 保留兼容读取；正式采集与清洗在 `market-data` |
+| [QMT / xtquant](https://dict.thinktrader.net/) | 执行端 | 实盘下单接口。客户端行为以实测为准，示例代码存档在 `plum-alpha/reference/qmt-demo` |
+
 ## 边界
 
 这个仓库只放框架与示例策略。具体选股策略、参数、研究笔记与行情数据不在其中。
