@@ -5,6 +5,8 @@ debug = true
 
 [data]
 db_path = "./data"
+# 唯一的例外：相对市场的路径按仓根（PLUM_ROOT → 最近的 pyproject.toml）解析，不按 CWD。
+# 它是跨仓共享的输入副本，写入侧（scripts/build_plum_market_from_qdata.py）也按仓根写。
 market_path = "./data/market"
 results_path = "./data/results"
 factors_path = "./data/factors"

@@ -13,6 +13,8 @@ from typing import Any
 
 import tomllib
 
+from plum.config.root import project_root
+
 logger = logging.getLogger(__name__)
 
 # 配置文件路径（与 settings.py 同级目录）
@@ -225,6 +227,24 @@ def _dict_to_dataclass(cls, data: dict[str, Any]):
     return cls(**filtered)
 
 
+def _anchor_market_path(path: Path) -> Path:
+    """把相对的行情副本路径锚到仓根，而不是当前工作目录。
+
+    market_path 指向跨仓共享的输入副本：只有这一份被日链重建，写入侧
+    （scripts/build_plum_market_from_qdata.py 的 --out-dir 默认值）本来就按仓根写，
+    读取侧却按 CWD 解析。于是换个目录启动就读到另一份副本，而且是没人重建的旧那份，
+    还不报错：引擎按 CWD 取、特征面板按数据湖取，两边差了两个月都没人发现。
+
+    其余 *_path 保持 CWD 相对：那些是输出（results/factors/cache），
+    研究产物应当落在启动时所在的仓，锚到仓根反而会把私有结果写进公开仓。
+
+    绝对路径原样返回；要换副本就设 PLUM_ROOT（见 config/root.py）。
+    """
+    if path.is_absolute():
+        return path
+    return project_root() / path
+
+
 def _build_settings(raw: dict[str, Any]) -> Settings:
     """将原始字典构建为 Settings 对象。"""
     cost_raw = raw.get("cost", {})
@@ -237,6 +257,8 @@ def _build_settings(raw: dict[str, Any]) -> Settings:
         k: Path(v) if k.endswith("_path") and isinstance(v, str) else v
         for k, v in data_raw.items()
     }
+    if "market_path" in data_converted:
+        data_converted["market_path"] = _anchor_market_path(data_converted["market_path"])
     return Settings(
         project=_dict_to_dataclass(ProjectConfig, raw.get("project", {})),
         data=_dict_to_dataclass(DataConfig, data_converted),
